@@ -68,14 +68,14 @@ standard Slider. Birds, singing bowl and white noise now use Nerd Fonts'
 Material Design `bird`, `bowl-outline` and `waveform` glyphs; checked their
 rendering in the installed JetBrainsMono Nerd Font.
 
-The bar uses Omarchy's `BarIndicator` and public `centerSectionRevealHeld` /
-`centerHoverRevealSuppressed` state. Paused icons collapse until center hover;
+The bar uses Omarchy's `BarIndicator`. Omarchy 4.6.3 no longer exposes the
+center reveal state to plugins, so the paused icon is always shown, dimmed;
 playing icons use the native full-opacity theme foreground. An open panel
 keeps its anchor visible. Positioning uses `omarchy bar move --before`, without
 modifying the built-in indicators list or packaged shell files.
 
 The offscreen gesture suite also clicks the actual bar indicator through
-reveal/open/pause/close/reopen. This scenario uses a panel lifecycle stub:
+open/pause/close/reopen. This scenario uses a panel lifecycle stub:
 offscreen Quickshell has no layer-shell backend, so it does not test popup
 rendering or the compositor's physical hover detection.
 

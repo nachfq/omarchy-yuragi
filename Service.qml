@@ -34,7 +34,7 @@ Item {
     function readSettings() {
         var layout = shell && shell.barConfig ? shell.barConfig.layout : null;
         if (!layout) return;
-        var sections = ['left', 'center', 'right'];
+        var sections = ['left', 'centerBegin', 'center', 'centerEnd', 'right', 'tray'];
         for (var s = 0; s < sections.length; s++) {
             var entries = layout[sections[s]] || [];
             for (var i = 0; i < entries.length; i++) {

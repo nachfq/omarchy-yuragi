@@ -51,6 +51,17 @@ TestCase {
         mixer.saveNow();
     }
 
+    function test_restoresFromEverySection() {
+        var sections = ['left', 'centerBegin', 'center', 'centerEnd', 'right', 'tray'];
+        for (var i = 0; i < sections.length; i++) {
+            var layout = {};
+            layout[sections[i]] = [{id: 'nachfq.yuragi', master: 0.3}];
+            fakeShell.barConfig = {layout: layout};
+            var other = createTemporaryObject(service, tests, {shell: fakeShell});
+            compare(other.master, 0.3, sections[i]);
+        }
+    }
+
     function test_initialAndPersistence() {
         compare(mixer.playing, false);
         compare(mixer.master, 0.5);

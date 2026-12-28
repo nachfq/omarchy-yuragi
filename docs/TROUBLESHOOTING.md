@@ -20,5 +20,6 @@ to restore a damaged file, and check the [requirements](INSTALLATION.md).
 
 ## Paused icon is hidden
 
-Hover the center of the bar. The icon stays visible while playing or while
-the panel is open. See [Usage](USAGE.md).
+Older versions revealed the paused icon only on center hover, which recent
+Omarchy releases no longer support for plugins. Update Yuragi.
+See [Usage](USAGE.md).

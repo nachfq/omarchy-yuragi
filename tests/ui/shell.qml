@@ -246,38 +246,23 @@ ShellRoot {
                 equal(c.value, .8);
             }
             function test_zBarRevealAndPause() {
-                equal(barWidget.width, 0);
-                fakeBar.centerSectionRevealHeld = true;
-                verify(barWidget.width > 0);
                 var button = barWidget.children.find(function(c) { return c.activeText !== undefined; });
+                verify(barWidget.width > 0); // Paused icon is shown without any hover.
                 tryCompare(button, 'opacity', .45);
                 mouseClick(button, button.width / 2, button.height / 2);
                 verify(barWidget.opened);
-                fakeBar.centerSectionRevealHeld = false;
-                verify(barWidget.width > 0);
                 root.mixer.playing = true;
                 tryCompare(button, 'opacity', 1);
                 root.mixer.playing = false;
-                verify(barWidget.width > 0); // Pause must not move the open panel's anchor.
+                tryCompare(button, 'opacity', .45);
                 barWidget.close();
-                equal(barWidget.width, 0);
-                fakeBar.centerSectionRevealHeld = true;
+                verify(barWidget.width > 0);
                 mouseClick(button, button.width / 2, button.height / 2);
                 verify(barWidget.opened); // Paused controls remain reachable.
                 barWidget.close();
-                fakeBar._centerHoverRevealSuppressed = true;
-                equal(barWidget.width, 0);
-                fakeBar._centerHoverRevealSuppressed = false;
-                fakeBar.centerSectionRevealHeld = false;
-                root.mixer.playing = true;
-                verify(barWidget.width > 0);
-                root.mixer.playing = false;
                 fakeBar.vertical = true;
-                equal(barWidget.height, 0);
-                fakeBar.centerSectionRevealHeld = true;
                 verify(barWidget.height > 0);
                 fakeBar.vertical = false;
-                fakeBar.centerSectionRevealHeld = false;
             }
         }
     }

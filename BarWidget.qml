@@ -14,15 +14,14 @@ Ui.BarWidget {
     function close() { panel.close(); }
     function closeForPopoutSwitch() { panel.closeForPopoutSwitch(); }
 
-    implicitWidth: !vertical && button.concealed ? 0 : button.implicitWidth
-    implicitHeight: vertical && button.concealed ? 0 : button.implicitHeight
+    implicitWidth: button.implicitWidth
+    implicitHeight: button.implicitHeight
 
-    // Use the public bar reveal state and Omarchy's own indicator drawing.
-    // Keeping an open panel's anchor visible also makes Pause stable.
+    // Omarchy does not expose the center reveal state to plugins, so the
+    // paused icon is always shown, dimmed by the native indicator drawing.
     QtObject {
         id: revealState
-        readonly property bool revealInactiveIndicators: root.opened || (root.hostBar
-            && root.hostBar.centerSectionRevealHeld && !root.hostBar.centerHoverRevealSuppressed)
+        readonly property bool revealInactiveIndicators: true
     }
 
     Ui.BarIndicator {

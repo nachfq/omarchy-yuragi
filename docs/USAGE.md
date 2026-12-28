@@ -2,9 +2,8 @@
 
 # Usage
 
-- Hover the center of the bar to reveal Yuragi's paused, dimmed wave icon
-  before the clock. While playing, it stays visible in the normal theme color,
-  like Omarchy's status indicators. An open panel keeps its icon visible.
+- Yuragi's wave icon sits before the clock. It is dimmed while paused and uses
+  the normal theme color while playing.
 - Click the wave icon to open the panel. Click again, click
   outside, or press Escape to close it. Closing does not stop the sounds.
 - **Play / Pause** controls the whole mix. A channel at zero is off. With every

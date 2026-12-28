@@ -17,7 +17,7 @@ extra processes or runtime package downloads. If Qt Multimedia is missing,
 install the two packages with Omarchy's package manager before enabling.
 
 Yuragi is a separate bar widget beside `omarchy.indicators`. It reuses the
-native indicator component and center-hover behavior. Omarchy 4.0.3's bundled
+native indicator component. Omarchy 4.0.3's bundled
 indicator group loads only its built-in entries; it does not expose a plugin
 registration API for adding Yuragi inside that group.
 
